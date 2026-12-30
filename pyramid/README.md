@@ -1,109 +1,49 @@
-# pyramid-to-ossie
+<!--
+  Licensed to the Apache Software Foundation (ASF) under one
+  or more contributor license agreements.  See the NOTICE file
+  distributed with this work for additional information
+  regarding copyright ownership.  The ASF licenses this file
+  to you under the Apache License, Version 2.0 (the
+  "License"); you may not use this file except in compliance
+  with the License.  You may obtain a copy of the License at
 
-A proof-of-concept converter that turns a **Pyramid Analytics** semantic model (JSON export) into an
-**[Apache Ossie](https://github.com/apache/ossie)** semantic model (YAML), using the official
-`ossie` Python library.
+    http://www.apache.org/licenses/LICENSE-2.0
 
-The repository includes a real example: a ServiceNow "Incident Analysis Model". The converter's
-output for it is **line-for-line identical** to the expected Ossie file, and a test checks this on
-every run.
+  Unless required by applicable law or agreed to in writing,
+  software distributed under the License is distributed on an
+  "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+  KIND, either express or implied.  See the License for the
+  specific language governing permissions and limitations
+  under the License.
+-->
 
-| | |
-|---|---|
-| Input | Pyramid model JSON ([example](examples/input/incident_analysis_model.json)) |
-| Output | Ossie YAML, spec `0.2.0.dev0` ([example](examples/output/incident_analysis_model.ossie.yaml)) |
-| Built on | `apache-ossie` Python library (Pydantic models) |
-| Python | 3.11 or newer |
-| Status | POC: 8 of 9 example measures convert; tests pass |
+# Pyramid Analytics → Apache Ossie converter
 
-For the full story (mapping rules, design, and test evidence) see **[POC_GUIDE.md](POC_GUIDE.md)**.
+Converts a **Pyramid Analytics** semantic model (JSON export) into an Apache Ossie
+semantic model (YAML, spec `0.2.0.dev0`), using the `apache-ossie` Python library.
 
----
+This is a proof of concept and import only (Pyramid → Ossie). See the
+[POC guide](docs/poc-guide.md) for the design and mapping rules in full.
 
-## Quick start
+## Setup and usage
 
-You need Python 3.11+, `git`, and internet access to github.com. The `ossie` library is not on PyPI,
-so `pip` installs it straight from the public `apache/ossie` repository.
-
-**1. Clone the repository.**
-
-```bash
-git clone https://github.com/cloudsufi/ossie-converters.git
-```
-
-```bash
-cd ossie-converters/pyramid
-```
-
-**2. Create and activate a virtual environment.**
+Requires Python 3.11+, [uv](https://docs.astral.sh/uv/), `git` and access to github.com.
+From this directory:
 
 ```bash
-python3 -m venv .venv
-```
-
-```bash
-source .venv/bin/activate
-```
-
-On Windows, activate it with `.venv\Scripts\activate` instead.
-
-**3. Install the converter and its dependencies.**
-
-```bash
-pip install -e ".[dev]"
-```
-
-Check that the `ossie` library is installed:
-
-```bash
-python -c "import ossie; print(ossie.__version__)"
-```
-
-It should print `0.2.0.dev0`.
-
-**4. Convert the example model.**
-
-```bash
-pyramid-to-ossie examples/input/incident_analysis_model.json -o examples/output/incident_analysis_model.ossie.yaml --report examples/output/incident_analysis_model.report.md
-```
-
-Expected console output:
-
-```
-datasets=3 relationships=2 metrics=8
-  [MANUAL] metric 'p1_incidents_ytd': not translated (unsupported expression); kept under custom_extensions.unmappedMeasures.
-validation: OK (apache-ossie 0.2.0.dev0)
-```
-
-**5. Run the tests.**
-
-```bash
-pytest -v
-```
-
-All 15 tests should pass.
-
----
-
-## Converting your own Pyramid model
-
-Export the model from Pyramid as JSON, then point the converter at it:
-
-```bash
-pyramid-to-ossie path/to/your_model.json -o path/to/your_model.ossie.yaml --report path/to/your_model.report.md
+uv sync
+uv run ossie-pyramid tests/fixtures/incident_analysis_model.json -o model.ossie.yaml --report report.md
+uv run pytest
 ```
 
 | Option | Meaning |
 |---|---|
 | `INPUT` | Pyramid model JSON file (required) |
-| `-o`, `--output` | Where to write the Ossie YAML. If you leave it out, the YAML is printed to the screen. |
+| `-o`, `--output` | Where to write the Ossie YAML. If left out, the YAML is printed to the screen. |
 | `--report` | Optional. Writes a Markdown list of anything that needs a manual look. |
 
-Exit codes: `0` = converted and valid, `1` = validation failed, `2` = input could not be read or converted.
-
-You can also run it without installing the command: `PYTHONPATH=src python -m pyramid_to_ossie INPUT -o OUTPUT`.
-
----
+Exit codes: `0` = converted and valid, `1` = validation failed, `2` = input could not be
+read or converted.
 
 ## What gets converted
 
@@ -119,30 +59,26 @@ You can also run it without installing the command: `PYTHONPATH=src python -m py
 | Unsupported MDX (e.g. `YTD`) | `unmappedMeasures` | Kept as-is for manual follow-up, never guessed |
 | Pyramid-only settings | `custom_extensions` (`PYRAMID`) | IDs, formats, folders, hierarchies, query settings, as JSON |
 
----
-
-## Project layout
+## Layout
 
 ```
 pyramid/
-├── src/pyramid_to_ossie/
-│   ├── converter.py   # Pyramid JSON → ossie.OssieDocument (start here)
-│   ├── mdx.py         # Calculated measures: [Measures].[X] arithmetic → ANSI SQL
-│   ├── mappings.py    # Data-type and aggregation tables, caption → identifier
-│   ├── validate.py    # Loads the YAML back with the ossie library + reference checks
-│   ├── issues.py      # Records what could not be converted
-│   └── cli.py         # Command line and YAML writer
-├── examples/
-│   ├── input/incident_analysis_model.json          # Pyramid model (input)
-│   ├── expected_incident_analysis.ossie.yaml       # Expected output (reference)
-│   └── output/                                     # Generated output and report
-├── tests/test_converter.py                         # 15 tests
-├── POC_GUIDE.md                                    # Full guide and proof of work
-├── pyproject.toml                                  # Package and pinned dependencies
-└── requirements.txt
+├── src/ossie_pyramid/
+│   ├── pyramid_to_ossie.py   # Pyramid JSON → OssieDocument (start here)
+│   ├── mdx.py                # Calculated measures: [Measures].[X] arithmetic → ANSI SQL
+│   ├── mappings.py           # Data-type and aggregation tables, caption → identifier
+│   ├── validate.py           # Loads the YAML back with the library + reference checks
+│   ├── issues.py             # Records what could not be converted
+│   └── cli.py                # Command line and YAML writer
+├── tests/
+│   ├── test_pyramid_to_ossie.py
+│   └── fixtures/             # Synthetic sample model and its expected Ossie output
+├── docs/poc-guide.md
+├── pyproject.toml
+└── uv.lock
 ```
 
----
+The sample model is synthetic. It is not an export from a real system.
 
 ## Known limitations
 
@@ -154,14 +90,3 @@ pyramid/
 - **The `ossie` library is pinned to a GitHub commit**
   (`21e849da3bc207c03e79efa2a0f21b325fe3bf86`), because it is not published on PyPI.
 - **Hierarchies live only in the `PYRAMID` extension**, because Ossie has no hierarchy object yet.
-
----
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `pip install` fails while fetching `apache-ossie` | Check that `git` is installed and that github.com is reachable. |
-| `pyramid-to-ossie: command not found` | Activate the virtual environment (step 2), or use `PYTHONPATH=src python -m pyramid_to_ossie …`. |
-| `python3 -m venv` fails on Ubuntu or Debian | Install the venv package for your Python version, for example `sudo apt install python3-venv`. |
-| Python version error | Use Python 3.11 or newer (`python3 --version`). |

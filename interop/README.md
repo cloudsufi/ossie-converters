@@ -86,6 +86,7 @@ Timed-out process groups are killed on POSIX systems. Logs go directly to files.
 | BigQuery, Hex | Export only; native-to-Ossie import is not implemented |
 | Snowflake | Cortex Analyst YAML import and Ossie YAML export |
 | Holistics | Compiled dataset JSON import and AML source export; re-import of generated AML requires a Holistics compiler |
+| Pyramid | Explicit skip: import-only proof of concept on spec 0.2.0.dev0; the matrix uses the pinned submodule |
 | Ataccama, Polaris | Explicit skip: requires a provisioned live REST catalog, outside the file runner |
 | Palantir, RelationalAI | Explicit skip: uses the ontology domain/schema, requiring a separate matrix |
 

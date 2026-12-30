@@ -1,3 +1,0 @@
-PyYAML>=6.0
-apache-ossie @ git+https://github.com/apache/ossie.git@21e849da3bc207c03e79efa2a0f21b325fe3bf86#subdirectory=python
-pytest>=8.0

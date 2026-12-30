@@ -1,15 +1,37 @@
+<!--
+  Licensed to the Apache Software Foundation (ASF) under one
+  or more contributor license agreements.  See the NOTICE file
+  distributed with this work for additional information
+  regarding copyright ownership.  The ASF licenses this file
+  to you under the Apache License, Version 2.0 (the
+  "License"); you may not use this file except in compliance
+  with the License.  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing,
+  software distributed under the License is distributed on an
+  "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+  KIND, either express or implied.  See the License for the
+  specific language governing permissions and limitations
+  under the License.
+-->
+
 # Pyramid → Apache Ossie Converter: POC Guide and Proof of Work
 
 | | |
 |---|---|
 | **Objective** | Convert a Pyramid Analytics semantic model (JSON) into the Apache Ossie semantic model format (YAML) using the official `ossie` Python library |
-| **Input** | `examples/input/incident_analysis_model.json` ("Incident Analysis Model", ServiceNow ITSM) |
-| **Expected output** | `examples/expected_incident_analysis.ossie.yaml` (reference file provided by the requester) |
-| **Generated output** | `examples/output/incident_analysis_model.ossie.yaml` |
+| **Input** | `tests/fixtures/incident_analysis_model.json` ("Incident Analysis Model", ServiceNow ITSM) |
+| **Expected output** | `tests/fixtures/incident_analysis_model.ossie.yaml` (reference file provided by the requester) |
+| **Generated output** | `model.ossie.yaml` |
 | **Result** | Generated YAML is **line-for-line identical** to the expected file (header comments aside), validated by the `ossie` library, and **15/15 tests pass** |
 | **Target spec** | Apache Ossie `0.2.0.dev0` |
 | **Repository** | <https://github.com/cloudsufi/ossie-converters>, folder `pyramid` |
 | **Date** | 2026-11-20 |
+
+> The converter was later moved into this repository and renamed to `ossie_pyramid`.
+> Section 7 is the original test evidence, so it shows the old names and paths.
 
 ---
 
@@ -76,40 +98,16 @@ recorded here for transparency; only iteration 3 remains in the project.
 
 ---
 
-## 3. Final project structure
+## 3. Project structure
 
-```
-pyramid/
-├── POC_GUIDE.md                       ← this document
-├── README.md                          ← quick start / manual run steps
-├── pyproject.toml                     ← package + pinned apache-ossie dependency
-├── requirements.txt
-├── src/pyramid_to_ossie/
-│   ├── __init__.py        (16 lines)  package entry, exports convert()
-│   ├── __main__.py         (7 lines)  enables `python -m pyramid_to_ossie`
-│   ├── cli.py            (134 lines)  CLI, YAML writer, Markdown report
-│   ├── converter.py      (271 lines)  Pyramid JSON → ossie.OssieDocument (core logic)
-│   ├── mdx.py             (51 lines)  calculated-measure MDX → ANSI SQL
-│   ├── mappings.py        (98 lines)  data-type & aggregation tables, identifier rules
-│   ├── validate.py        (76 lines)  ossie-library round trip + cross-reference checks
-│   └── issues.py          (25 lines)  records items needing manual attention
-├── tests/test_converter.py (133 lines) 15 tests
-└── examples/
-    ├── input/incident_analysis_model.json         Pyramid model (input)
-    ├── expected_incident_analysis.ossie.yaml      reference output (572 lines)
-    └── output/
-        ├── incident_analysis_model.ossie.yaml     generated output (571 lines)
-        └── incident_analysis_model.report.md      conversion report
-```
-
-The one-line difference in length is the header comment. The YAML content is identical.
+See [Layout](../README.md#layout) in the README.
 
 ---
 
 ## 4. Architecture
 
 ```
- Pyramid JSON ──► converter.py ──────────────► ossie.OssieDocument ──► cli.to_yaml() ──► .ossie.yaml
+ Pyramid JSON ──► pyramid_to_ossie.py ──────────────► ossie.OssieDocument ──► cli.to_yaml() ──► .ossie.yaml
                    │  1. index tables/columns     (Pydantic models,       (key order,          │
                    │  2. map measures (mdx.py)     validated on build)     one-line JSON data)  │
                    │  3. assemble document                                                      ▼
@@ -200,69 +198,9 @@ Ossie field:
 
 ---
 
-## 6. How to run it manually
+## 6. How to run it
 
-**Prerequisites:** Python 3.11+, `git`, and internet access. The `ossie` library is
-installed from GitHub because it is not on PyPI.
-
-**1. Clone the repository and go into it.**
-
-```bash
-git clone https://github.com/cloudsufi/ossie-converters.git
-```
-
-```bash
-cd ossie-converters/pyramid
-```
-
-**2. Create and activate a virtual environment.**
-
-```bash
-python3 -m venv .venv
-```
-
-```bash
-source .venv/bin/activate
-```
-
-**3. Install the converter and the pinned `ossie` library.**
-
-```bash
-pip install -e ".[dev]"
-```
-
-```bash
-python -c "import ossie; print(ossie.__version__)"
-```
-
-The second command should print `0.2.0.dev0`.
-
-**4. Convert.**
-
-```bash
-pyramid-to-ossie examples/input/incident_analysis_model.json -o examples/output/incident_analysis_model.ossie.yaml --report examples/output/incident_analysis_model.report.md
-```
-
-**5. Compare with the expected file.**
-
-```bash
-diff <(grep -v '^#' examples/expected_incident_analysis.ossie.yaml | sed '/^$/d') <(grep -v '^#' examples/output/incident_analysis_model.ossie.yaml | sed '/^$/d') && echo IDENTICAL
-```
-
-**6. Run the tests.**
-
-```bash
-pytest -v
-```
-
-**7. Optional: load the result with the library.**
-
-```bash
-python -c "from ossie import OssieDocument; d = OssieDocument.from_ossie_yaml(open('examples/output/incident_analysis_model.ossie.yaml').read()); print(d.name, len(d.datasets), 'datasets', len(d.metrics), 'metrics')"
-```
-
-CLI exit codes: `0` = converted and valid, `1` = validation failed, `2` = input could not
-be read or converted.
+See [Setup and usage](../README.md#setup-and-usage) in the README.
 
 ---
 
@@ -360,7 +298,7 @@ tests/test_converter.py::test_cli_writes_output_and_report PASSED
 | 3 | Targets Ossie **0.2.0.dev0**, not the latest | Required to match the expected file | Moving to 0.3.0.dev0 means renaming `custom_extensions` to `nonportable_extensions` (object `data`), preferring `expression.sql`, and upgrading the library pin |
 | 4 | Hierarchies are only in the vendor extension | Ossie core has no hierarchy object | Revisit when the spec adds one |
 | 5 | The library is installed from a GitHub commit | `apache-ossie` is not published on PyPI | Switch to the PyPI release when one exists |
-| 6 | The official `apache/ossie` `validation/validate.py` was not run here | Running downloaded repository scripts was blocked in this environment | Optional: `git clone https://github.com/apache/ossie && git -C ossie checkout 21e849d`, then `uv run ossie/validation/validate.py examples/output/incident_analysis_model.ossie.yaml` |
+| 6 | The official `apache/ossie` `validation/validate.py` was not run here | Running downloaded repository scripts was blocked in this environment | Optional: `git clone https://github.com/apache/ossie && git -C ossie checkout 21e849d`, then `uv run ossie/validation/validate.py model.ossie.yaml` |
 
 ---
 

@@ -182,6 +182,9 @@ converters:
   owl:
     cwd: owl
     skip: Converts between OWL ontologies and Ossie ontology documents rather than the core semantic-model schema; requires a separate ontology matrix.
+  pyramid:
+    cwd: pyramid
+    skip: Import-only proof of concept that still writes spec 0.2.0.dev0, while the matrix validates against the pinned 0.3.0.dev0 submodule. Tested in converter-pyramid-ci.
   rdfs:
     cwd: rdfs
     skip: Converts between RDFS vocabularies and Ossie ontology documents rather than the core semantic-model schema; requires a separate ontology matrix.

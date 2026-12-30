@@ -96,6 +96,10 @@ converter/polaris:
   - changed-files:
       - any-glob-to-any-file: 'polaris/**'
 
+converter/pyramid:
+  - changed-files:
+      - any-glob-to-any-file: 'pyramid/**'
+
 converter/rdfs:
   - changed-files:
       - any-glob-to-any-file: 'rdfs/**'

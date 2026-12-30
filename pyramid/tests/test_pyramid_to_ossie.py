@@ -1,3 +1,20 @@
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+
 """Tests for the Pyramid -> Ossie converter, run against the sample model."""
 
 from __future__ import annotations
@@ -10,15 +27,15 @@ import pytest
 import yaml
 from ossie import OssieDocument
 
-from pyramid_to_ossie import convert
-from pyramid_to_ossie.cli import main, to_yaml
-from pyramid_to_ossie.issues import MANUAL
-from pyramid_to_ossie.mappings import to_identifier
-from pyramid_to_ossie.validate import validate_yaml
+from ossie_pyramid import convert
+from ossie_pyramid.cli import main, to_yaml
+from ossie_pyramid.issues import MANUAL
+from ossie_pyramid.mappings import to_identifier
+from ossie_pyramid.validate import validate_yaml
 
-ROOT = Path(__file__).resolve().parents[1]
-SAMPLE = ROOT / "examples" / "input" / "incident_analysis_model.json"
-EXPECTED = ROOT / "examples" / "expected_incident_analysis.ossie.yaml"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+SAMPLE = FIXTURES / "incident_analysis_model.json"
+EXPECTED = FIXTURES / "incident_analysis_model.ossie.yaml"
 
 
 @pytest.fixture(scope="module")
