@@ -1,0 +1,10 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# Not part of the converter: project documents and a separate evaluation repo
+SN_KNOWLEGE_BOX/
+ossie_eval/
+*.docx

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyramid-to-ossie"
+version = "0.1.0"
+description = "POC converter: Pyramid Analytics semantic model JSON -> Apache Ossie 0.2.0.dev0 YAML"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    # Official Apache Ossie Python library. It is not on PyPI, so it is pinned to
+    # the last apache/ossie commit whose library still writes spec 0.2.0.dev0
+    # (custom_extensions with string data). Later commits moved to 0.3.0.dev0.
+    "apache-ossie @ git+https://github.com/apache/ossie.git@21e849da3bc207c03e79efa2a0f21b325fe3bf86#subdirectory=python",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+pyramid-to-ossie = "pyramid_to_ossie.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

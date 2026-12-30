@@ -1,0 +1,130 @@
+{
+  "modelId": "0cc1d844-a17d-562a-a095-6ffbb9a32a94",
+  "serverId": "pyramid-prod-01",
+  "databaseName": "servicenow_itsm",
+  "name": "Incident Analysis Model",
+  "description": "ServiceNow incidents by priority, SLA, resolution time, CI and owning group.",
+  "culture": "en-US",
+  "isAutoIndexing": false,
+  "disableCacheMode": false,
+  "aiGeneratedData": false,
+  "defaultMeasureUniqueName": "[Measures].[Incident Count]",
+  "nullMemberCaption": "(blank)",
+  "defaultDateFormat": "dd MMM yyyy",
+  "allMemberName": "All",
+  "allLevelName": "(All)",
+  "advancedQuerySettings": {
+    "diamondShapeBridgingTables": true,
+    "joinDimensionsViaMeasureGroups": false,
+    "nonNumericQueryWithDistinct": true,
+    "subQueryCardinalityLimit": 1000,
+    "subQueryMaxDepth": 3
+  },
+  "measureGroups": [
+    {
+      "Name": "Incident Management",
+      "Caption": "Incident Management",
+      "Description": "Volume, speed, SLA and quality measures for incidents"
+    }
+  ],
+  "tables": [
+    {
+      "tableId": "47cfc330-cd7f-5c3f-97b4-aba8f80570ef",
+      "name": "Incident Analysis",
+      "uniqueName": "[Incident Analysis]",
+      "sourceSchema": "itsm",
+      "sourceTable": "incident_fact",
+      "description": "One row per ServiceNow incident.",
+      "modelingTableType": "regular",
+      "measureGroups": ["Incident Management"],
+      "primaryKeyColumns": ["incident_number"],
+      "columns": [
+        {"columnId": "6c5c0e88-8bef-5819-8d10-f7d768b8c5e2", "name": "Opened Date", "sourceColumn": "opened_date", "uniqueName": "[Incident Analysis].[Opened Date]", "parentUniqueName": "[Incident Analysis]", "dataType": "Date", "format": "yyyy-MM-dd", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": true, "isAggregatable": false, "isUnicode": false, "displayFolder": "Time"},
+        {"columnId": "e667f411-7765-5486-98e8-7de4838339a0", "name": "Opened Year", "sourceColumn": "opened_year", "uniqueName": "[Incident Analysis].[Opened Year]", "parentUniqueName": "[Incident Analysis]", "dataType": "Integer", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Time"},
+        {"columnId": "25231ce0-f343-5ef6-839c-840b2e2dc973", "name": "Opened Quarter", "sourceColumn": "opened_quarter", "uniqueName": "[Incident Analysis].[Opened Quarter]", "parentUniqueName": "[Incident Analysis]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Time"},
+        {"columnId": "4b26381d-666e-51c0-9e57-dfe5bf87465a", "name": "Opened Month", "sourceColumn": "opened_month", "uniqueName": "[Incident Analysis].[Opened Month]", "parentUniqueName": "[Incident Analysis]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Time"},
+        {"columnId": "5333ff66-d433-5b25-8add-8399306c49e1", "name": "Resolved Date", "sourceColumn": "resolved_date", "uniqueName": "[Incident Analysis].[Resolved Date]", "parentUniqueName": "[Incident Analysis]", "dataType": "Date", "format": "yyyy-MM-dd", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Time"},
+        {"columnId": "e741a957-fa71-55b4-aa83-5ed2e4277d15", "name": "Incident Number", "sourceColumn": "incident_number", "uniqueName": "[Incident Analysis].[Incident Number]", "parentUniqueName": "[Incident Analysis]", "description": "ServiceNow incident number, e.g. INC0104532.", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": true, "isAggregatable": false, "isUnicode": false, "displayFolder": ""},
+        {"columnId": "075dd159-3b58-5d15-91c0-fcd6771178ff", "name": "Priority", "sourceColumn": "priority", "uniqueName": "[Incident Analysis].[Priority]", "parentUniqueName": "[Incident Analysis]", "description": "P1 Critical to P5 Planning.", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Incident"},
+        {"columnId": "de87ede9-3dc1-5340-8d05-97915b35f111", "name": "Urgency", "sourceColumn": "urgency", "uniqueName": "[Incident Analysis].[Urgency]", "parentUniqueName": "[Incident Analysis]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Incident"},
+        {"columnId": "54b9c891-037e-5fa3-a578-82fa604324da", "name": "State", "sourceColumn": "state", "uniqueName": "[Incident Analysis].[State]", "parentUniqueName": "[Incident Analysis]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Incident"},
+        {"columnId": "895abc70-7f57-5ca0-b249-1afff4b47df9", "name": "Category", "sourceColumn": "category", "uniqueName": "[Incident Analysis].[Category]", "parentUniqueName": "[Incident Analysis]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Incident"},
+        {"columnId": "912f342a-5315-5b6b-a8a7-619c7d7b4c2f", "name": "Contact Type", "sourceColumn": "contact_type", "uniqueName": "[Incident Analysis].[Contact Type]", "parentUniqueName": "[Incident Analysis]", "description": "Portal, phone, email, chat or monitoring.", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Incident"},
+        {"columnId": "988ea9d4-81ac-518e-a9a8-42b1bd265604", "name": "Assignment Group", "sourceColumn": "assignment_group", "uniqueName": "[Incident Analysis].[Assignment Group]", "parentUniqueName": "[Incident Analysis]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Ownership"},
+        {"columnId": "725a1418-b3a5-5eb6-8065-ae5f736e8592", "name": "Configuration Item", "sourceColumn": "configuration_item", "uniqueName": "[Incident Analysis].[Configuration Item]", "parentUniqueName": "[Incident Analysis]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Ownership"},
+        {"columnId": "82ad5a32-287b-5b4a-907e-4b17f3810341", "name": "Caller", "sourceColumn": "caller", "uniqueName": "[Incident Analysis].[Caller]", "parentUniqueName": "[Incident Analysis]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Ownership"},
+        {"columnId": "2e5cfa9f-cc0b-5564-b03d-4278aaba2b36", "name": "Location", "sourceColumn": "location", "uniqueName": "[Incident Analysis].[Location]", "parentUniqueName": "[Incident Analysis]", "dataType": "String", "format": "", "columnType": "regular", "columnCategory": "geoother", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": "Ownership"},
+        {"columnId": "491a9743-5f34-5e84-9f4f-7030ff619da0", "name": "Resolution Time (hours)", "sourceColumn": "resolution_hours", "uniqueName": "[Incident Analysis].[Resolution Time (hours)]", "parentUniqueName": "[Incident Analysis]", "dataType": "Decimal", "format": "#,##0.0", "columnType": "regular", "size": 0, "scale": 2, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": true, "isUnicode": false, "displayFolder": "Speed"},
+        {"columnId": "5a682eb7-21ec-54a6-b5f2-fb615815b6ef", "name": "Reassignment Count", "sourceColumn": "reassignment_count", "uniqueName": "[Incident Analysis].[Reassignment Count]", "parentUniqueName": "[Incident Analysis]", "dataType": "Integer", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": true, "isUnicode": false, "displayFolder": "Speed"},
+        {"columnId": "33dea7db-82d3-5d85-8a45-e15ae9535619", "name": "SLA Breached", "sourceColumn": "sla_breached", "uniqueName": "[Incident Analysis].[SLA Breached]", "parentUniqueName": "[Incident Analysis]", "description": "1 when the resolution SLA was breached, else 0.", "dataType": "Integer", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": true, "isUnicode": false, "displayFolder": "SLA"},
+        {"columnId": "d6369b37-c418-5978-a9b6-7c24b99e764a", "name": "Reopen Count", "sourceColumn": "reopen_count", "uniqueName": "[Incident Analysis].[Reopen Count]", "parentUniqueName": "[Incident Analysis]", "dataType": "Integer", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": true, "isUnicode": false, "displayFolder": "Quality"}
+      ],
+      "modelingHierarchies": [
+        {
+          "hierarchyId": "2eec706e-c9d7-53b0-b33f-c2caac19524a",
+          "displayName": "Opened Calendar",
+          "uniqueName": "[Incident Analysis].[Opened Calendar]",
+          "displayFolder": "Time",
+          "description": "Year > Quarter > Month > Date drill path.",
+          "isAggregatable": true,
+          "hierarchyType": "regular",
+          "hierarchyCategory": "time",
+          "levels": [
+            {"levelId": "4922b2bb-6b15-59f4-9a88-e247d5742f7a", "levelNumber": 1, "uniqueName": "[Incident Analysis].[Opened Calendar].[Opened Year]", "displayName": "Year", "sourceColumnUniqueName": "[Incident Analysis].[Opened Year]", "modelingColumnCategory": "year"},
+            {"levelId": "8526ad5a-8dd6-5993-83e4-5fb399c29670", "levelNumber": 2, "uniqueName": "[Incident Analysis].[Opened Calendar].[Opened Quarter]", "displayName": "Quarter", "sourceColumnUniqueName": "[Incident Analysis].[Opened Quarter]", "modelingColumnCategory": "quarter"},
+            {"levelId": "88867e5d-8771-5e81-bf2a-e025155c3d4d", "levelNumber": 3, "uniqueName": "[Incident Analysis].[Opened Calendar].[Opened Month]", "displayName": "Month", "sourceColumnUniqueName": "[Incident Analysis].[Opened Month]", "modelingColumnCategory": "monthname"},
+            {"levelId": "a6c75f29-dcaf-5ce5-b95c-c879a3416644", "levelNumber": 4, "uniqueName": "[Incident Analysis].[Opened Calendar].[Opened Date]", "displayName": "Date", "sourceColumnUniqueName": "[Incident Analysis].[Opened Date]", "modelingColumnCategory": "date"}
+          ]
+        }
+      ]
+    },
+    {
+      "tableId": "300b0ab6-abef-50e4-b1e4-a554a341a012",
+      "name": "Configuration Items",
+      "uniqueName": "[Configuration Items]",
+      "sourceSchema": "cmdb",
+      "sourceTable": "cmdb_ci_dim",
+      "description": "CMDB configuration items affected by incidents.",
+      "modelingTableType": "regular",
+      "primaryKeyColumns": ["ci_name"],
+      "columns": [
+        {"columnId": "61f8c25b-2253-5c64-ab17-7b82af092611", "name": "Configuration Item", "sourceColumn": "ci_name", "uniqueName": "[Configuration Items].[Configuration Item]", "parentUniqueName": "[Configuration Items]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": true, "isAggregatable": false, "isUnicode": false, "displayFolder": ""},
+        {"columnId": "f7766e53-fe20-5b90-855c-ee2bb6bff1b4", "name": "CI Class", "sourceColumn": "ci_class", "uniqueName": "[Configuration Items].[CI Class]", "parentUniqueName": "[Configuration Items]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": ""},
+        {"columnId": "009805e9-665f-5e92-9823-9a9769945c50", "name": "Business Service", "sourceColumn": "business_service", "uniqueName": "[Configuration Items].[Business Service]", "parentUniqueName": "[Configuration Items]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": ""},
+        {"columnId": "369c1c68-ee19-5c3e-8cba-5020fb3a1ea3", "name": "Environment", "sourceColumn": "environment", "uniqueName": "[Configuration Items].[Environment]", "parentUniqueName": "[Configuration Items]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": ""},
+        {"columnId": "076fa645-00da-5d9c-8a18-c764a74dd35a", "name": "Owned By", "sourceColumn": "owned_by", "uniqueName": "[Configuration Items].[Owned By]", "parentUniqueName": "[Configuration Items]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": ""}
+      ]
+    },
+    {
+      "tableId": "f35f5b82-af07-5afb-86b6-ef50eee7f3b5",
+      "name": "Assignment Groups",
+      "uniqueName": "[Assignment Groups]",
+      "sourceSchema": "itsm",
+      "sourceTable": "assignment_group_dim",
+      "description": "Support groups that resolve incidents.",
+      "modelingTableType": "regular",
+      "primaryKeyColumns": ["group_name"],
+      "columns": [
+        {"columnId": "e1749ca8-c9eb-509c-b8bd-3263e25bf606", "name": "Assignment Group", "sourceColumn": "group_name", "uniqueName": "[Assignment Groups].[Assignment Group]", "parentUniqueName": "[Assignment Groups]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": true, "isAggregatable": false, "isUnicode": false, "displayFolder": ""},
+        {"columnId": "c1f6a6e2-57b1-5579-b794-27e190c7ca13", "name": "Group Manager", "sourceColumn": "manager", "uniqueName": "[Assignment Groups].[Group Manager]", "parentUniqueName": "[Assignment Groups]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": ""},
+        {"columnId": "f38b13e7-bda2-5b2b-b005-1c6d2450c686", "name": "Department", "sourceColumn": "department", "uniqueName": "[Assignment Groups].[Department]", "parentUniqueName": "[Assignment Groups]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": ""},
+        {"columnId": "b56e88e5-3837-5274-a58b-fa94ff57f8fb", "name": "Support Tier", "sourceColumn": "support_tier", "uniqueName": "[Assignment Groups].[Support Tier]", "parentUniqueName": "[Assignment Groups]", "dataType": "String", "format": "", "columnType": "regular", "size": 0, "scale": 0, "isVisible": true, "isSecurity": false, "isIndexed": false, "isAggregatable": false, "isUnicode": false, "displayFolder": ""}
+      ]
+    }
+  ],
+  "relationships": [
+    {"relationshipId": "dcc72207-4570-5255-8035-e37e05df2eaa", "name": "incident_analysis_to_configuration_items", "fromTable": "[Incident Analysis]", "toTable": "[Configuration Items]", "fromColumn": "[Incident Analysis].[Configuration Item]", "toColumn": "[Configuration Items].[Configuration Item]", "type": "left", "isBiDirectional": false},
+    {"relationshipId": "0f5857ea-4cc4-562c-b2e0-e936d80bef8c", "name": "incident_analysis_to_assignment_groups", "fromTable": "[Incident Analysis]", "toTable": "[Assignment Groups]", "fromColumn": "[Incident Analysis].[Assignment Group]", "toColumn": "[Assignment Groups].[Assignment Group]", "type": "left", "isBiDirectional": false}
+  ],
+  "measures": [
+    {"measureId": "bd55d037-e4c1-50ab-b827-59ef4e92ad91", "displayName": "Incident Count", "uniqueName": "[Measures].[Incident Count]", "description": "Number of incidents opened.", "dataType": "Integer", "format": "#,##0", "displayFolder": "Volume", "measureGroup": "Incident Management", "measureType": "regular", "aggregationType": "count", "sourceColumnUniqueName": "[Incident Analysis].[Incident Number]"},
+    {"measureId": "f7616a73-32f8-52da-8ef0-c9b39bc64fa3", "displayName": "SLA Breaches", "uniqueName": "[Measures].[SLA Breaches]", "description": "Incidents that breached the resolution SLA.", "dataType": "Integer", "format": "#,##0", "displayFolder": "SLA", "measureGroup": "Incident Management", "measureType": "regular", "aggregationType": "sum", "sourceColumnUniqueName": "[Incident Analysis].[SLA Breached]"},
+    {"measureId": "dc399f85-ba1d-5eab-a982-7dfd7063cc7c", "displayName": "Avg Resolution Time (hours)", "uniqueName": "[Measures].[Avg Resolution Time (hours)]", "description": "Mean time to resolve (MTTR).", "dataType": "Float", "format": "#,##0.0", "displayFolder": "Speed", "measureGroup": "Incident Management", "measureType": "regular", "aggregationType": "average", "sourceColumnUniqueName": "[Incident Analysis].[Resolution Time (hours)]"},
+    {"measureId": "bee8d8ba-d782-520b-a92f-de054cee5742", "displayName": "Total Reassignments", "uniqueName": "[Measures].[Total Reassignments]", "description": "Times incidents moved between groups.", "dataType": "Integer", "format": "#,##0", "displayFolder": "Speed", "measureGroup": "Incident Management", "measureType": "regular", "aggregationType": "sum", "sourceColumnUniqueName": "[Incident Analysis].[Reassignment Count]"},
+    {"measureId": "75cdfa5d-710e-5746-bf4d-c1983bb8f1d2", "displayName": "Total Reopens", "uniqueName": "[Measures].[Total Reopens]", "description": "Times resolved incidents were reopened.", "dataType": "Integer", "format": "#,##0", "displayFolder": "Quality", "measureGroup": "Incident Management", "measureType": "regular", "aggregationType": "sum", "sourceColumnUniqueName": "[Incident Analysis].[Reopen Count]"},
+    {"measureId": "5fa32402-4200-550a-9dbc-7df702fe7150", "displayName": "Distinct Callers", "uniqueName": "[Measures].[Distinct Callers]", "description": "Distinct people who raised incidents.", "dataType": "Integer", "format": "#,##0", "displayFolder": "Volume", "measureGroup": "Incident Management", "measureType": "regular", "aggregationType": "distinctcount", "sourceColumnUniqueName": "[Incident Analysis].[Caller]"},
+    {"measureId": "fa5ff826-23ee-50d8-ad5d-c99825386462", "displayName": "SLA Compliance %", "uniqueName": "[Measures].[SLA Compliance %]", "description": "Share of incidents resolved within SLA.", "dataType": "Float", "format": "0.0%", "displayFolder": "SLA", "measureGroup": "Incident Management", "measureType": "calculated_measure", "expression": "1 - [Measures].[SLA Breaches] / [Measures].[Incident Count]"},
+    {"measureId": "3b912657-1b6e-523c-9fd4-6f963cb15f14", "displayName": "Reassignments per Incident", "uniqueName": "[Measures].[Reassignments per Incident]", "description": "Average hand-offs per incident.", "dataType": "Float", "format": "#,##0.00", "displayFolder": "Speed", "measureGroup": "Incident Management", "measureType": "calculated_measure", "expression": "[Measures].[Total Reassignments] / [Measures].[Incident Count]"},
+    {"measureId": "7b437478-ccfc-5ca5-b235-851abb0c94bb", "displayName": "P1 Incidents YTD", "uniqueName": "[Measures].[P1 Incidents YTD]", "description": "Year-to-date count of P1 incidents.", "dataType": "integer", "format": "#,##0", "displayFolder": "Volume", "measureGroup": "Incident Management", "measureType": "calculated_measure", "expression": "Sum(YTD([Incident Analysis].[Opened Calendar].CurrentMember), ([Measures].[Incident Count], [Incident Analysis].[Priority].&[P1]))"}
+  ]
+}
