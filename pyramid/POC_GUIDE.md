@@ -8,7 +8,7 @@
 | **Generated output** | `examples/output/incident_analysis_model.ossie.yaml` |
 | **Result** | Generated YAML is **line-for-line identical** to the expected file (header comments aside), validated by the `ossie` library, and **15/15 tests pass** |
 | **Target spec** | Apache Ossie `0.2.0.dev0` |
-| **Repository** | <https://github.com/gautamchaitanya/pyramid-to-ossie> (private) |
+| **Repository** | <https://github.com/cloudsufi/ossie-converters>, folder `pyramid` |
 | **Date** | 2026-11-20 |
 
 ---
@@ -79,7 +79,7 @@ recorded here for transparency; only iteration 3 remains in the project.
 ## 3. Final project structure
 
 ```
-pyramid-to-ossie/
+pyramid/
 ├── POC_GUIDE.md                       ← this document
 ├── README.md                          ← quick start / manual run steps
 ├── pyproject.toml                     ← package + pinned apache-ossie dependency
@@ -208,11 +208,11 @@ installed from GitHub because it is not on PyPI.
 **1. Clone the repository and go into it.**
 
 ```bash
-git clone https://github.com/gautamchaitanya/pyramid-to-ossie.git
+git clone https://github.com/cloudsufi/ossie-converters.git
 ```
 
 ```bash
-cd pyramid-to-ossie
+cd ossie-converters/pyramid
 ```
 
 **2. Create and activate a virtual environment.**

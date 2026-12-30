@@ -28,11 +28,11 @@ so `pip` installs it straight from the public `apache/ossie` repository.
 **1. Clone the repository.**
 
 ```bash
-git clone https://github.com/gautamchaitanya/pyramid-to-ossie.git
+git clone https://github.com/cloudsufi/ossie-converters.git
 ```
 
 ```bash
-cd pyramid-to-ossie
+cd ossie-converters/pyramid
 ```
 
 **2. Create and activate a virtual environment.**
@@ -124,7 +124,7 @@ You can also run it without installing the command: `PYTHONPATH=src python -m py
 ## Project layout
 
 ```
-pyramid-to-ossie/
+pyramid/
 ├── src/pyramid_to_ossie/
 │   ├── converter.py   # Pyramid JSON → ossie.OssieDocument (start here)
 │   ├── mdx.py         # Calculated measures: [Measures].[X] arithmetic → ANSI SQL
